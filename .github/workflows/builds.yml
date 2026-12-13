@@ -1,14 +1,12 @@
 name: builds
 
 on:
-  schedule:
-    - cron: '30 2 * * *'   # 02:30 UTC daily
   workflow_dispatch:
     inputs:
       target:
         description: 'Which build(s) to run'
-        required: true
-        default: 'all'
+        required: false
+        default: 'android'
         type: choice
         options: [all, windows, android, appimage, tarball, macos]
       android_arch:
